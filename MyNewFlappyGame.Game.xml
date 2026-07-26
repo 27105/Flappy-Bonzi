@@ -1,0 +1,210 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MyNewFlappyGame.Game</name>
+    </assembly>
+    <members>
+        <member name="T:MyNewFlappyGame.Game.Elements.Backdrop">
+            <summary>
+            Manages a pool of Sprite objects, arranged and animated horizontally to produce a background scrolling effect.
+            </summary>
+        </member>
+        <member name="F:MyNewFlappyGame.Game.Elements.Backdrop.createSprite">
+            <summary>
+            Holds a lambda that generates new instances of the same sprite on demand.
+            </summary>
+        </member>
+        <member name="F:MyNewFlappyGame.Game.Elements.Backdrop.lastSize">
+            <summary>
+            The previous size of this container, used to determine when we need to perform a fresh layout.
+            </summary>
+        </member>
+        <member name="P:MyNewFlappyGame.Game.Elements.Backdrop.Running">
+            <summary>
+            Whether the sprite set is currently animating or not.
+            </summary>
+        </member>
+        <member name="F:MyNewFlappyGame.Game.Elements.Backdrop.Duration">
+            <summary>
+            The duration it takes to animate one cycle of the sprites in the container.
+            </summary>
+        </member>
+        <member name="M:MyNewFlappyGame.Game.Elements.Backdrop.#ctor(System.Func{osu.Framework.Graphics.Sprites.Sprite},System.Double)">
+            <summary>
+            Create a new instance of a backdrop element, supplying a function to dynamically generate multiple copies of one sprite,
+            and an animation value dictating the scrolling speed of the whole element.
+            </summary>
+            <param name="createSprite">A function that will create and return the same Sprite object for this container to manage.</param>
+            <param name="duration">The horizontal speed from right to left that the sprites will scroll at.</param>
+        </member>
+        <member name="M:MyNewFlappyGame.Game.Elements.Backdrop.Start">
+            <summary>
+            Start animating the child sprites across the screen
+            </summary>
+        </member>
+        <member name="M:MyNewFlappyGame.Game.Elements.Backdrop.Freeze">
+            <summary>
+            Cancel the animations, but leave all sprites in place.
+            </summary>
+        </member>
+        <member name="T:MyNewFlappyGame.Game.Elements.BackdropSprite">
+            <summary>
+            Manages the buildings and sky texture in the far background of the game scene.
+            The texture is aspect scaled up to the height of the game window.
+            </summary>
+        </member>
+        <member name="T:MyNewFlappyGame.Game.Elements.Bird">
+            <summary>
+            The Sprite element controlled by the player. Plays a looping 'flapping' texture sequence, which
+            is reset each time the player interacts with it.
+            </summary>
+        </member>
+        <member name="F:MyNewFlappyGame.Game.Elements.Bird.GroundY">
+            <summary>
+            In the relative space, the absolute position of the ground that when crossed will register as a collision.
+            </summary>
+        </member>
+        <member name="P:MyNewFlappyGame.Game.Elements.Bird.IsTouchingGround">
+            <summary>
+            Will return true once the bird has passed the GroundY value.
+            </summary>
+        </member>
+        <member name="P:MyNewFlappyGame.Game.Elements.Bird.CollisionQuad">
+            <summary>
+            The quad value representing this sprite for collision purposes.
+            </summary>
+        </member>
+        <member name="M:MyNewFlappyGame.Game.Elements.Bird.Reset">
+            <summary>
+            Reset the animation and rotation state of the bird.
+            </summary>
+        </member>
+        <member name="M:MyNewFlappyGame.Game.Elements.Bird.FallDown">
+            <summary>
+            Halt all animations and velocity so the bird will promptly start falling.
+            </summary>
+        </member>
+        <member name="M:MyNewFlappyGame.Game.Elements.Bird.FlyUp">
+            <summary>
+            Called on each screen tap, increment the velocity slightly to make the bird fly up vertically.
+            </summary>
+        </member>
+        <member name="T:MyNewFlappyGame.Game.Elements.GroundSprite">
+            <summary>
+            Manages the ground texture in the foreground of the game scene.
+            </summary>
+        </member>
+        <member name="T:MyNewFlappyGame.Game.Elements.Obstacles">
+            <summary>
+            A full-screen container used to manage a pool of pipe obstacles. De-queues pipes when they go off screen and creates
+            new instances as needed. Also handles collision detection between any pipes and the bird sprite.
+            </summary>
+        </member>
+        <member name="F:MyNewFlappyGame.Game.Elements.Obstacles.CollisionBoxSize">
+            <summary>
+            The bounding size of the collision box representing the bird
+            </summary>
+        </member>
+        <member name="P:MyNewFlappyGame.Game.Elements.Obstacles.Running">
+            <summary>
+            Whether the obstacles are presently animating or not.
+            </summary>
+        </member>
+        <member name="F:MyNewFlappyGame.Game.Elements.Obstacles.BirdThreshold">
+            <summary>
+            A horizontal X value from the left that indicates where the bird is on the X-axis.
+            When a pipe crosses over this threshold, it counts as a point to the player.
+            </summary>
+        </member>
+        <member name="F:MyNewFlappyGame.Game.Elements.Obstacles.ThresholdCrossed">
+            <summary>
+            An event handler that is called each time a pipe crosses the X
+            position of the bird, which should increment the score.
+            </summary>
+        </member>
+        <member name="F:MyNewFlappyGame.Game.Elements.Obstacles.crossedThresholdCount">
+            <summary>
+            An internal counter for the number of pipes that have crossed the threshold
+            in order to correctly call the event handler once per threshold.
+            </summary>
+        </member>
+        <member name="F:MyNewFlappyGame.Game.Elements.Obstacles.obstaclesToRemove">
+            <summary>
+            A collection holding all the obstacles to remove during the update step.
+            </summary>
+        </member>
+        <member name="F:MyNewFlappyGame.Game.Elements.Obstacles.obstacleCount">
+            <summary>
+            A counter that keeps track of the number of pipes spawned in order to track
+            how many have passed the threshold for score tracking.
+            </summary>
+        </member>
+        <member name="F:MyNewFlappyGame.Game.Elements.Obstacles.frozen">
+            <summary>
+            If the pipes are visible on screen, but their animation has been stopped.
+            </summary>
+        </member>
+        <member name="T:MyNewFlappyGame.Game.Elements.Pipe">
+            <summary>
+            A sprite that shows a single green pipe. There are two pipe sprites for every obstacle the
+            player must overcome.
+            </summary>
+        </member>
+        <member name="T:MyNewFlappyGame.Game.Elements.PipeObstacle">
+            <summary>
+            A single obstacle for the player to overcome, consisting of two pipe sprites, one rotated 180
+            degrees and placed along the top of the screen.
+            </summary>
+        </member>
+        <member name="F:MyNewFlappyGame.Game.Elements.PipeObstacle.VerticalPositionAdjust">
+            <summary>
+            The vertical offset from the middle of the screen to denote the default vertical position of the gap in the pipes.
+            </summary>
+        </member>
+        <member name="P:MyNewFlappyGame.Game.Elements.ScoreCounter.Score">
+            <summary>
+            The current number of points the player has. This is the source of
+            truth for all of the score state in the game.
+            </summary>
+        </member>
+        <member name="F:MyNewFlappyGame.Game.Elements.ScoreCounter.ScoreSpriteText">
+            <summary>
+            A text sprite that shows the current score.
+            </summary>
+        </member>
+        <member name="T:MyNewFlappyGame.Game.Elements.ScoreSpriteText">
+            <summary>
+            Draws the current score on screen. The score is displayed by using a glyph store
+            to load the appropriate character images and display them like text on-screen.
+            </summary>
+        </member>
+        <member name="T:MyNewFlappyGame.Game.Elements.ScreenFlash">
+            <summary>
+            A full-screen white flash used to indicate a collision with a pipe, or when the game scene resets after a game over.
+            </summary>
+        </member>
+        <member name="T:MyNewFlappyGame.Game.Elements.TitleSprite">
+            <summary>
+            A centered sprite used to display titles and text to the player.
+            </summary>
+        </member>
+        <member name="M:MyNewFlappyGame.Game.Elements.TitleSprite.#ctor(System.String)">
+            <summary>
+            Creates a new screen sprite that will display a message to the player.
+            </summary>
+            <param name="textureName">The filename of the texture to display.</param>
+        </member>
+        <member name="M:MyNewFlappyGame.Game.MyNewFlappyGameGame.handleTap">
+            <summary>
+            Handles all of the commonly shared input logic between mouse clicks,
+            button pushes and screen taps
+            </summary>
+            <returns>Returns true if successfully handled.</returns>
+        </member>
+        <member name="T:MyNewFlappyGame.Game.MyNewFlappyGameGameBase">
+            <summary>
+            Set up the relevant resource stores and texture settings.
+            </summary>
+        </member>
+    </members>
+</doc>
